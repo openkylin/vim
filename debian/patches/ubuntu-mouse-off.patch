@@ -1,14 +1,18 @@
-Description: Don't enable mouse mode by default, it breaks in chroots
-Author: Adam Conrad <adconrad@ubuntu.com>,
-	Steve Langasek <steve.langasek@ubuntu.com>
-Bug-Ubuntu: https://launchpad.net/bugs/1661691
-Last-Update: 2020-02-24
+From: Adam Conrad <adconrad@ubuntu.com>
+Date: Sat, 14 May 2022 03:15:59 +0800
+Subject: Don't enable mouse mode by default, it breaks in chroots
 
-Index: vim-8.1.2269/runtime/defaults.vim
-===================================================================
---- vim-8.1.2269.orig/runtime/defaults.vim
-+++ vim-8.1.2269/runtime/defaults.vim
-@@ -73,18 +73,6 @@
+---
+ runtime/defaults.vim          | 12 ------------
+ src/testdir/test_balloon.vim  |  1 +
+ src/testdir/test_popupwin.vim |  4 ++++
+ 3 files changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/runtime/defaults.vim b/runtime/defaults.vim
+index e881604..e80dc21 100644
+--- a/runtime/defaults.vim
++++ b/runtime/defaults.vim
+@@ -73,18 +73,6 @@ map Q gq
  " Revert with ":iunmap <C-U>".
  inoremap <C-U> <C-G>u<C-U>
  
@@ -27,11 +31,11 @@ Index: vim-8.1.2269/runtime/defaults.vim
  " Switch syntax highlighting on when the terminal has colors or when using the
  " GUI (which always has colors).
  if &t_Co > 2 || has("gui_running")
-Index: vim-8.1.2269/src/testdir/test_balloon.vim
-===================================================================
---- vim-8.1.2269.orig/src/testdir/test_balloon.vim
-+++ vim-8.1.2269/src/testdir/test_balloon.vim
-@@ -9,6 +9,7 @@
+diff --git a/src/testdir/test_balloon.vim b/src/testdir/test_balloon.vim
+index e4ee855..2ebd8af 100644
+--- a/src/testdir/test_balloon.vim
++++ b/src/testdir/test_balloon.vim
+@@ -9,6 +9,7 @@ source screendump.vim
  CheckScreendump
  
  let s:common_script =<< trim [CODE]
@@ -39,11 +43,11 @@ Index: vim-8.1.2269/src/testdir/test_balloon.vim
    call setline(1, ["one one one", "two tXo two", "three three three"])
    set balloonevalterm balloonexpr=MyBalloonExpr() balloondelay=100
    func MyBalloonExpr()
-Index: vim-8.1.2269/src/testdir/test_popupwin.vim
-===================================================================
---- vim-8.1.2269.orig/src/testdir/test_popupwin.vim
-+++ vim-8.1.2269/src/testdir/test_popupwin.vim
-@@ -524,6 +524,7 @@
+diff --git a/src/testdir/test_popupwin.vim b/src/testdir/test_popupwin.vim
+index eab569f..99d7de5 100644
+--- a/src/testdir/test_popupwin.vim
++++ b/src/testdir/test_popupwin.vim
+@@ -524,6 +524,7 @@ func Test_popup_drag()
    " create a popup that covers the command line
    let lines =<< trim END
  	call setline(1, range(1, 20))
@@ -51,7 +55,7 @@ Index: vim-8.1.2269/src/testdir/test_popupwin.vim
  	split
  	vsplit
  	$wincmd w
-@@ -566,6 +567,7 @@
+@@ -566,6 +567,7 @@ func Test_popup_close_with_mouse()
  
    let lines =<< trim END
  	call setline(1, range(1, 20))
@@ -59,7 +63,7 @@ Index: vim-8.1.2269/src/testdir/test_popupwin.vim
  	" With border, can click on X
  	let winid = popup_create('foobar', #{
  	      \ close: 'button',
-@@ -1301,6 +1303,7 @@
+@@ -1301,6 +1303,7 @@ func Test_popup_beval()
    let lines =<< trim END
  	call setline(1, range(1, 20))
  	call setline(5, 'here is some text to hover over')
@@ -67,7 +71,7 @@ Index: vim-8.1.2269/src/testdir/test_popupwin.vim
  	set balloonevalterm
  	set balloonexpr=BalloonExpr()
  	set balloondelay=100
-@@ -1859,6 +1862,7 @@
+@@ -1859,6 +1862,7 @@ func Test_popup_scrollbar()
  
    let lines =<< trim END
      call setline(1, range(1, 20))

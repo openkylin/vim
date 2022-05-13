@@ -1,8 +1,17 @@
-Index: vim-8.1.2269/src/testdir/test_messages.vim
+From: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Date: Sat, 14 May 2022 03:15:59 +0800
+Subject: riscv64-test-timeout
+
 ===================================================================
---- vim-8.1.2269.orig/src/testdir/test_messages.vim
-+++ vim-8.1.2269/src/testdir/test_messages.vim
-@@ -142,7 +142,7 @@ func Test_mode_message_at_leaving_insert
+---
+ src/testdir/test_messages.vim | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/testdir/test_messages.vim b/src/testdir/test_messages.vim
+index bcfcdd2..e2b85ab 100644
+--- a/src/testdir/test_messages.vim
++++ b/src/testdir/test_messages.vim
+@@ -142,7 +142,7 @@ func Test_mode_message_at_leaving_insert_with_esc_mapped()
  
    let rows = 10
    let buf = term_start([GetVimProg(), '--clean', '-S', testfile], {'term_rows': rows})

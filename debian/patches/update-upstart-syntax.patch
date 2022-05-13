@@ -1,12 +1,17 @@
-Author: Clint Byrum <clint@ubuntu.com>
-Description: Add missing setuid and setgid keywords.
-Forwarded: no
+From: Clint Byrum <clint@ubuntu.com>
+Date: Sat, 14 May 2022 03:15:59 +0800
+Subject: Add missing setuid and setgid keywords.
 
-Index: vim-7.3.547/runtime/syntax/upstart.vim
-===================================================================
---- vim-7.3.547.orig/runtime/syntax/upstart.vim	2012-06-06 14:08:38.000000000 -0700
-+++ vim-7.3.547/runtime/syntax/upstart.vim	2012-12-21 09:11:08.144350670 -0800
-@@ -36,7 +36,7 @@
+Forwarded: no
+---
+ runtime/syntax/upstart.vim | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/runtime/syntax/upstart.vim b/runtime/syntax/upstart.vim
+index 140cd17..8a36ee0 100644
+--- a/runtime/syntax/upstart.vim
++++ b/runtime/syntax/upstart.vim
+@@ -35,7 +35,7 @@ syn cluster upstartShellCluster contains=@Shell
  " one argument
  syn keyword upstartStatement description author version instance expect
  syn keyword upstartStatement pid kill normal console env exit export
