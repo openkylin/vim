@@ -1,0 +1,333 @@
+From: cckylin-cibot <cckylin-cibot@kylinos.cn>
+Date: Sat, 14 May 2022 08:08:42 +0000
+Subject: format patches
+
+---
+ runtime/autoload/dist/ft.vim    |  2 +-
+ runtime/defaults.vim            | 12 ++++++++++++
+ runtime/doc/options.txt         |  2 +-
+ runtime/scripts.vim             |  8 --------
+ runtime/syntax/debchangelog.vim |  5 ++---
+ runtime/syntax/grub.vim         |  2 +-
+ runtime/syntax/upstart.vim      |  2 +-
+ src/config.h.in                 |  3 ---
+ src/configure.ac                | 10 ----------
+ src/main.c                      | 14 +-------------
+ src/os_unix.h                   |  3 ---
+ src/structs.h                   |  3 ---
+ src/testdir/test_balloon.vim    |  1 -
+ src/testdir/test_messages.vim   |  2 +-
+ src/testdir/test_popupwin.vim   |  4 ----
+ src/version.c                   |  8 --------
+ 16 files changed, 20 insertions(+), 61 deletions(-)
+
+diff --git a/runtime/autoload/dist/ft.vim b/runtime/autoload/dist/ft.vim
+index abd76c8..e85ffc7 100644
+--- a/runtime/autoload/dist/ft.vim
++++ b/runtime/autoload/dist/ft.vim
+@@ -665,7 +665,7 @@ func dist#ft#FTtex()
+     call cursor(1,1)
+     let firstNC = search('^\s*[^[:space:]%]', 'c', 1000)
+     if firstNC " Check the next thousand lines for a LaTeX or ConTeXt keyword.
+-      let lpat = 'documentclass\>\|usepackage\>\|begin{\|newcommand\>\|renewcommand\>\|part\>\|chapter\>\|section\>\|subsection\>\|subsubsection\>\|paragraph\>\|subparagraph\>\|subsubparagraph'
++      let lpat = 'documentclass\>\|usepackage\>\|begin{\|newcommand\>\|renewcommand\>'
+       let cpat = 'start\a\+\|setup\a\+\|usemodule\|enablemode\|enableregime\|setvariables\|useencoding\|usesymbols\|stelle\a\+\|verwende\a\+\|stel\a\+\|gebruik\a\+\|usa\a\+\|imposta\a\+\|regle\a\+\|utilisemodule\>'
+       let kwline = search('^\s*\\\%(' . lpat . '\)\|^\s*\\\(' . cpat . '\)',
+ 			      \ 'cnp', firstNC + 1000)
+diff --git a/runtime/defaults.vim b/runtime/defaults.vim
+index e80dc21..e881604 100644
+--- a/runtime/defaults.vim
++++ b/runtime/defaults.vim
+@@ -73,6 +73,18 @@ map Q gq
+ " Revert with ":iunmap <C-U>".
+ inoremap <C-U> <C-G>u<C-U>
+ 
++" In many terminal emulators the mouse works just fine.  By enabling it you
++" can position the cursor, Visually select and scroll with the mouse.
++" Only xterm can grab the mouse events when using the shift key, for other
++" terminals use ":", select text and press Esc.
++if has('mouse')
++  if &term =~ 'xterm'
++    set mouse=a
++  else
++    set mouse=nvi
++  endif
++endif
++
+ " Switch syntax highlighting on when the terminal has colors or when using the
+ " GUI (which always has colors).
+ if &t_Co > 2 || has("gui_running")
+diff --git a/runtime/doc/options.txt b/runtime/doc/options.txt
+index c422ad0..123fd33 100644
+--- a/runtime/doc/options.txt
++++ b/runtime/doc/options.txt
+@@ -5128,7 +5128,7 @@ A jump table for the options with a short description can be found at |Q_op|.
+ 
+ 				   *'modeline'* *'ml'* *'nomodeline'* *'noml'*
+ 'modeline' 'ml'		boolean	(Vim default: on (off for root),
+-				 Debian: off, Vi default: off)
++				 Vi default: off)
+ 			local to buffer
+ 	If 'modeline' is on 'modelines' gives the number of lines that is
+ 	checked for set commands.  If 'modeline' is off or 'modelines' is zero
+diff --git a/runtime/scripts.vim b/runtime/scripts.vim
+index 140341d..a690431 100644
+--- a/runtime/scripts.vim
++++ b/runtime/scripts.vim
+@@ -361,14 +361,6 @@ else
+   elseif s:line1 =~# 'exec\s\+\S*scheme' || s:line2 =~# 'exec\s\+\S*scheme'
+     set ft=scheme
+ 
+-  " rst files
+-  elseif s:line1 =~ '^\.\.\s\|^\s*restindex\s*$'
+-	\ || s:line2 =~ '^\.\.\s\|^\s*restindex\s*$'
+-	\ || s:line3 =~ '^\.\.\s\|^\s*restindex\s*$'
+-	\ || s:line4 =~ '^\.\.\s\|^\s*restindex\s*$'
+-	\ || s:line5 =~ '^\.\.\s\|^\s*restindex\s*$'
+-    set ft=rst
+-
+   " Git output
+   elseif s:line1 =~# '^\(commit\|tree\|object\) \x\{40\}\>\|^tag \S\+$'
+     set ft=git
+diff --git a/runtime/syntax/debchangelog.vim b/runtime/syntax/debchangelog.vim
+index 7269543..eb82613 100644
+--- a/runtime/syntax/debchangelog.vim
++++ b/runtime/syntax/debchangelog.vim
+@@ -24,7 +24,7 @@ let s:supported = [
+       \ 'wheezy', 'jessie', 'stretch', 'buster', 'bullseye', 'bookworm',
+       \ 'sid', 'rc-buggy',
+       \
+-      \ 'trusty', 'xenial', 'bionic', 'eoan', 'focal', 'devel'
++      \ 'trusty', 'xenial', 'bionic', 'disco', 'eoan', 'focal', 'devel'
+       \ ]
+ let s:unsupported = [
+       \ 'frozen', 'buzz', 'rex', 'bo', 'hamm', 'slink', 'potato',
+@@ -33,8 +33,7 @@ let s:unsupported = [
+       \ 'warty', 'hoary', 'breezy', 'dapper', 'edgy', 'feisty',
+       \ 'gutsy', 'hardy', 'intrepid', 'jaunty', 'karmic', 'lucid',
+       \ 'maverick', 'natty', 'oneiric', 'precise', 'quantal', 'raring', 'saucy',
+-      \ 'utopic', 'vivid', 'wily', 'yakkety', 'zesty', 'artful', 'cosmic',
+-      \ 'disco'
++      \ 'utopic', 'vivid', 'wily', 'yakkety', 'zesty', 'artful', 'cosmic'
+       \ ]
+ let &cpo=s:cpo
+ 
+diff --git a/runtime/syntax/grub.vim b/runtime/syntax/grub.vim
+index 7d57f44..3743ae3 100644
+--- a/runtime/syntax/grub.vim
++++ b/runtime/syntax/grub.vim
+@@ -40,7 +40,7 @@ syn keyword grubCommand       contained bootp color device dhcp hide ifconfig
+                               \ displaymem embed find fstest geometry halt help
+                               \ impsprobe initrd install ioprobe kernel lock
+                               \ makeactive map md5crypt module modulenounzip pause
+-                              \ quiet quit reboot read root rootnoverify savedefault setup
++                              \ quit reboot read root rootnoverify savedefault setup
+                               \ testload testvbe uppermem vbeprobe
+ 
+ syn keyword grubSpecial       saved
+diff --git a/runtime/syntax/upstart.vim b/runtime/syntax/upstart.vim
+index 8a36ee0..140cd17 100644
+--- a/runtime/syntax/upstart.vim
++++ b/runtime/syntax/upstart.vim
+@@ -35,7 +35,7 @@ syn cluster upstartShellCluster contains=@Shell
+ " one argument
+ syn keyword upstartStatement description author version instance expect
+ syn keyword upstartStatement pid kill normal console env exit export
+-syn keyword upstartStatement umask nice oom chroot chdir exec setuid setgid
++syn keyword upstartStatement umask nice oom chroot chdir exec
+ 
+ " two arguments
+ syn keyword upstartStatement limit
+diff --git a/src/config.h.in b/src/config.h.in
+index 0929e28..f9ae0bb 100644
+--- a/src/config.h.in
++++ b/src/config.h.in
+@@ -30,9 +30,6 @@
+ /* Define when __DATE__ " " __TIME__ can be used */
+ #undef HAVE_DATE_TIME
+ 
+-/* Defined as the date of last modification */
+-#undef BUILD_DATE
+-
+ /* Define when __attribute__((unused)) can be used */
+ #undef HAVE_ATTRIBUTE_UNUSED
+ 
+diff --git a/src/configure.ac b/src/configure.ac
+index 9aa3b4d..b59914b 100644
+--- a/src/configure.ac
++++ b/src/configure.ac
+@@ -62,16 +62,6 @@ if test x"$ac_cv_prog_cc_c99" != xno; then
+   fi
+ fi
+ 
+-dnl If $SOURCE_DATE_EPOCH is present in the environment, use that as the
+-dnl "compiled" timestamp in :version's output.  Attempt to get the formatted
+-dnl date using GNU date syntax, BSD date syntax, and finally falling back to
+-dnl just using the current time.
+-if test -n "$SOURCE_DATE_EPOCH"; then
+-  DATE_FMT="%b %d %Y %H:%M:%S"
+-  BUILD_DATE=$(LC_ALL=C date -u -d "@$SOURCE_DATE_EPOCH" "+$DATE_FMT" 2>/dev/null || LC_ALL=C date -u -r "$SOURCE_DATE_EPOCH" "+$DATE_FMT" 2>/dev/null || LC_ALL=C date -u "+$DATE_FMT")
+-  AC_DEFINE_UNQUOTED(BUILD_DATE, ["$BUILD_DATE"])
+-fi
+-
+ dnl Check for the flag that fails if stuff are missing.
+ 
+ AC_MSG_CHECKING(--enable-fail-if-missing argument)
+diff --git a/src/main.c b/src/main.c
+index e3a48b4..2ec5c26 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -1949,10 +1949,6 @@ parse_command_name(mparm_T *parmp)
+     }
+     else if (STRNICMP(initstr, "vim", 3) == 0)
+ 	initstr += 3;
+-#ifdef SYS_TINYRC_FILE
+-    else if (STRNICMP(initstr, "vi", 2) == 0)
+-	parmp->vi_mode = TRUE;
+-#endif
+ 
+     // Catch "[r][g]vimdiff" and "[r][g]viewdiff".
+     if (STRICMP(initstr, "diff") == 0)
+@@ -3207,12 +3203,7 @@ source_startup_scripts(mparm_T *parmp)
+ 	 * Get system wide defaults, if the file name is defined.
+ 	 */
+ #ifdef SYS_VIMRC_FILE
+-# if defined(SYS_TINYRC_FILE) && defined(TINY_VIMRC)
+-	if (parmp->vi_mode)
+-	    (void)do_source((char_u *)SYS_TINYRC_FILE, FALSE, DOSO_NONE);
+-	else
+-# endif
+-	    (void)do_source((char_u *)SYS_VIMRC_FILE, FALSE, DOSO_NONE);
++	(void)do_source((char_u *)SYS_VIMRC_FILE, FALSE, DOSO_NONE);
+ #endif
+ #ifdef MACOS_X
+ 	(void)do_source((char_u *)"$VIMRUNTIME/macmap.vim", FALSE, DOSO_NONE);
+@@ -3247,9 +3238,6 @@ source_startup_scripts(mparm_T *parmp)
+ 		&& do_source((char_u *)USR_EXRC_FILE, FALSE, DOSO_NONE) == FAIL
+ #ifdef USR_EXRC_FILE2
+ 		&& do_source((char_u *)USR_EXRC_FILE2, FALSE, DOSO_NONE) == FAIL
+-#endif
+-#if defined(SYS_TINYRC_FILE) && defined(TINY_VIMRC)
+-		&& !parmp->vi_mode
+ #endif
+ 		&& !has_dash_c_arg)
+ 	    {
+diff --git a/src/os_unix.h b/src/os_unix.h
+index 1c21c57..618c0e9 100644
+--- a/src/os_unix.h
++++ b/src/os_unix.h
+@@ -213,9 +213,6 @@ typedef struct dsc$descriptor   DESC;
+ /*
+  * Unix system-dependent file names
+  */
+-#ifndef SYS_TINYRC_FILE
+-# define SYS_TINYRC_FILE "$VIM/vimrc.tiny"
+-#endif
+ #ifndef SYS_VIMRC_FILE
+ # define SYS_VIMRC_FILE "$VIM/vimrc"
+ #endif
+diff --git a/src/structs.h b/src/structs.h
+index db32a53..124b059 100644
+--- a/src/structs.h
++++ b/src/structs.h
+@@ -3705,9 +3705,6 @@ typedef struct
+ #ifdef FEAT_DIFF
+     int		diff_mode;		// start with 'diff' set
+ #endif
+-#ifdef SYS_TINYRC_FILE
+-    int		vi_mode;		/* started as "vi" */
+-#endif
+ } mparm_T;
+ 
+ /*
+diff --git a/src/testdir/test_balloon.vim b/src/testdir/test_balloon.vim
+index 2ebd8af..e4ee855 100644
+--- a/src/testdir/test_balloon.vim
++++ b/src/testdir/test_balloon.vim
+@@ -9,7 +9,6 @@ source screendump.vim
+ CheckScreendump
+ 
+ let s:common_script =<< trim [CODE]
+-  set mouse=a
+   call setline(1, ["one one one", "two tXo two", "three three three"])
+   set balloonevalterm balloonexpr=MyBalloonExpr() balloondelay=100
+   func MyBalloonExpr()
+diff --git a/src/testdir/test_messages.vim b/src/testdir/test_messages.vim
+index e2b85ab..bcfcdd2 100644
+--- a/src/testdir/test_messages.vim
++++ b/src/testdir/test_messages.vim
+@@ -142,7 +142,7 @@ func Test_mode_message_at_leaving_insert_with_esc_mapped()
+ 
+   let rows = 10
+   let buf = term_start([GetVimProg(), '--clean', '-S', testfile], {'term_rows': rows})
+-  call term_wait(buf, 400)
++  call term_wait(buf, 200)
+   call assert_equal('run', job_status(term_getjob(buf)))
+ 
+   call term_sendkeys(buf, "i")
+diff --git a/src/testdir/test_popupwin.vim b/src/testdir/test_popupwin.vim
+index 99d7de5..eab569f 100644
+--- a/src/testdir/test_popupwin.vim
++++ b/src/testdir/test_popupwin.vim
+@@ -524,7 +524,6 @@ func Test_popup_drag()
+   " create a popup that covers the command line
+   let lines =<< trim END
+ 	call setline(1, range(1, 20))
+-        set mouse=a
+ 	split
+ 	vsplit
+ 	$wincmd w
+@@ -567,7 +566,6 @@ func Test_popup_close_with_mouse()
+ 
+   let lines =<< trim END
+ 	call setline(1, range(1, 20))
+-        set mouse=a
+ 	" With border, can click on X
+ 	let winid = popup_create('foobar', #{
+ 	      \ close: 'button',
+@@ -1303,7 +1301,6 @@ func Test_popup_beval()
+   let lines =<< trim END
+ 	call setline(1, range(1, 20))
+ 	call setline(5, 'here is some text to hover over')
+-        set mouse=a
+ 	set balloonevalterm
+ 	set balloonexpr=BalloonExpr()
+ 	set balloondelay=100
+@@ -1862,7 +1859,6 @@ func Test_popup_scrollbar()
+ 
+   let lines =<< trim END
+     call setline(1, range(1, 20))
+-    set mouse=a
+     hi ScrollThumb ctermbg=blue
+     hi ScrollBar ctermbg=red
+     let winid = popup_create(['one', 'two', 'three', 'four', 'five',
+diff --git a/src/version.c b/src/version.c
+index f228a24..541b2ad 100644
+--- a/src/version.c
++++ b/src/version.c
+@@ -44,13 +44,9 @@ init_longVersion(void)
+      * VAX C can't concatenate strings in the preprocessor.
+      */
+     strcpy(longVersion, VIM_VERSION_LONG_DATE);
+-#ifdef BUILD_DATE
+-    strcat(longVersion, BUILD_DATE);
+-#else
+     strcat(longVersion, __DATE__);
+     strcat(longVersion, " ");
+     strcat(longVersion, __TIME__);
+-#endif
+     strcat(longVersion, ")");
+ }
+ 
+@@ -58,11 +54,7 @@ init_longVersion(void)
+     void
+ init_longVersion(void)
+ {
+-#ifdef BUILD_DATE
+-    char *date_time = BUILD_DATE;
+-#else
+     char *date_time = __DATE__ " " __TIME__;
+-#endif
+     char *msg = _("%s (%s, compiled %s)");
+     size_t len = strlen(msg)
+ 		+ strlen(VIM_VERSION_LONG_ONLY)

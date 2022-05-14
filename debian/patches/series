@@ -8,3 +8,4 @@ update-upstart-syntax.patch
 ubuntu-series-support.patch
 ubuntu-mouse-off.patch
 riscv64-test-timeout.patch
+format-patches.patch
