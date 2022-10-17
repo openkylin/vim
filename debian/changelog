@@ -1,3 +1,15 @@
+vim (2:8.1.2269-ok3) yangtze; urgency=medium
+
+  * Update debian/rules for arm64. 
+
+ -- Luoyaoming <luoyaoming@kylinos.cn>  Mon, 17 Oct 2022 14:19:16 +0800
+
+vim (2:8.1.2269-ok2) yangtze; urgency=medium
+
+  * update version info
+
+ -- luzhiping <luzhiping@kylinos.cn>  Mon, 22 Aug 2022 14:27:15 +0800
+
 vim (2:8.1.2269-ok1) yangtze; urgency=medium
 
   * Build for openKylin.

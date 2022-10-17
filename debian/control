@@ -1,7 +1,7 @@
 Source: vim
 Section: editors
 Priority: optional
-Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Maintainer: Openkylin Developers <packaging@lists.openkylin.top>
 XSBC-Original-Maintainer: Debian Vim Maintainers <pkg-vim-maintainers@lists.alioth.debian.org>
 Uploaders: 
  James McCoy <jamessan@debian.org>,
