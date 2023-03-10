@@ -56,6 +56,17 @@ func Test_replace_end_of_line()
   set virtualedit=
 endfunc
 
+
+func Test_edit_special_char()
+  new
+  se ve=all
+  norm a0
+  sil! exe "norm o00000\<Nul>k<a0s"
+
+  bwipe!
+  set virtualedit=
+endfunc
+
 func Test_edit_CTRL_G()
   new
   set virtualedit=insert
@@ -82,3 +93,5 @@ func Test_edit_change()
   call assert_equal('x', getline(1))
   bwipe!
 endfunc
+
+
