@@ -9,3 +9,4 @@ ubuntu-series-support.patch
 ubuntu-mouse-off.patch
 riscv64-test-timeout.patch
 format-patches.patch
+4-CVE-2023-1175-Vim.patch
