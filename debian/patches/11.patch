@@ -1,0 +1,98 @@
+From: =?utf-8?b?5bem5b+X5aiB?= <zuozhiwei@kylinos.cn>
+Date: Mon, 10 Jul 2023 03:10:44 +0000
+Subject: =?utf-8?b?ITExIOS/ruWkjeWuieWFqOa8j+a0niBNZXJnZSBwdWxsIHJlcXVlc3Qg?=
+ =?utf-8?b?ITExIGZyb20geGlhb2xhbmRhbi9vcGVua3lsaW4veWFuZ3R6ZQ==?=
+
+---
+ src/buffer.c       |  2 +-
+ src/ex_getln.c     | 11 +++++++----
+ src/regexp_bt.c    |  9 +++++++++
+ src/spellsuggest.c |  4 ++++
+ src/version.c      |  2 ++
+ 5 files changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/src/buffer.c b/src/buffer.c
+index f7ff01f..a1108bc 100644
+--- a/src/buffer.c
++++ b/src/buffer.c
+@@ -2788,7 +2788,7 @@ fname_match(
+ 	rmp->rm_ic = p_fic || ignore_case;
+ 	if (vim_regexec(rmp, name, (colnr_T)0))
+ 	    match = name;
+-	else
++	else if (rmp->regprog != NULL)
+ 	{
+ 	    /* Replace $(HOME) with '~' and try matching again. */
+ 	    p = home_replace_save(NULL, name);
+diff --git a/src/ex_getln.c b/src/ex_getln.c
+index 5cc1c34..59c1c55 100644
+--- a/src/ex_getln.c
++++ b/src/ex_getln.c
+@@ -1575,10 +1575,13 @@ getcmdline_int(
+ 		    {
+ 			while (p > ccline.cmdbuff && vim_isspace(p[-1]))
+ 			    --p;
+-			i = vim_iswordc(p[-1]);
+-			while (p > ccline.cmdbuff && !vim_isspace(p[-1])
+-				&& vim_iswordc(p[-1]) == i)
+-			    --p;
++                if (p > ccline.cmdbuff)
++                {
++                i = vim_iswordc(p[-1]);
++                while (p > ccline.cmdbuff && !vim_isspace(p[-1])
++                    && vim_iswordc(p[-1]) == i)
++                    --p;
++                }
+ 		    }
+ 		    else
+ 			--p;
+diff --git a/src/regexp_bt.c b/src/regexp_bt.c
+index b71b862..e8be22c 100644
+--- a/src/regexp_bt.c
++++ b/src/regexp_bt.c
+@@ -3188,8 +3188,17 @@ regmatch(
+ 		int	mark = OPERAND(scan)[0];
+ 		int	cmp = OPERAND(scan)[1];
+ 		pos_T	*pos;
++        size_t	col = REG_MULTI ? rex.input - rex.line : 0;
+ 
+ 		pos = getmark_buf(rex.reg_buf, mark, FALSE);
++
++		// Line may have been freed, get it again.
++		if (REG_MULTI)
++		{
++		    rex.line = reg_getline(rex.lnum);
++		    rex.input = rex.line + col;
++		}
++
+ 		if (pos == NULL		     // mark doesn't exist
+ 			|| pos->lnum <= 0    // mark isn't set in reg_buf
+ 			|| (pos->lnum == rex.lnum + rex.reg_firstlnum
+diff --git a/src/spellsuggest.c b/src/spellsuggest.c
+index 9d6df79..2c1b5ad 100644
+--- a/src/spellsuggest.c
++++ b/src/spellsuggest.c
+@@ -491,6 +491,10 @@ spell_suggest(int count)
+ 	    curwin->w_cursor.col = VIsual.col;
+ 	++badlen;
+ 	end_visual_mode();
++	// make sure we don't include the NUL at the end of the line
++	line = ml_get_curline();
++	if (badlen > STRLEN(line) - curwin->w_cursor.col)
++	    badlen = STRLEN(line) - curwin->w_cursor.col;
+     }
+     // Find the start of the badly spelled word.
+     else if (spell_move_to(curwin, FORWARD, TRUE, TRUE, NULL) == 0
+diff --git a/src/version.c b/src/version.c
+index 541b2ad..bd442f5 100644
+--- a/src/version.c
++++ b/src/version.c
+@@ -741,6 +741,8 @@ static char *(features[]) =
+ 
+ static int included_patches[] =
+ {   /* Add new patch number below this line */
++/**/
++    2270,
+ /**/
+     2269,
+ /**/
