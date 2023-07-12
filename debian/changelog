@@ -1,3 +1,10 @@
+vim (2:8.1.2269-ok6) yangtze; urgency=low
+
+  * CVE-2022-3352 Vim
+    9.0.0614之前版本存在资源管理错误漏洞，该漏洞源于释放后重用。SpellFileMissing autocmd may delete buffer.
+
+ -- shangxingcan <xc_shang@whu.edu.cn> [CVE-2022-3352] 安全更新：SpellFileMissing autocmd may delete buffer.  Wed, 12 Jul 2023 23:39:18 +0800
+
 vim (2:8.1.2269-ok5) yangtze; urgency=medium
 
   * CVE-2022-1620 Vim 8.2之前版本存在代码问题漏洞，该漏洞源于regexp.c:2729的vim_regexec_string函数中NULL指针取消引用
