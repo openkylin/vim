@@ -2,7 +2,7 @@ vim (2:8.1.2269-ok6) yangtze; urgency=medium
 
   * whushimin [CVE-2022-0417] Vim 8.1.0105引入的代码使用大量tab会造成缓冲区溢出，部分补丁属于8.2.3402，结合8.2.4245进行修复
 
- -- shimin <itachi@whu.edu.cn> Sat, 15 Jul 2023 02:12:35 +0800
+ -- shimin <itachi@whu.edu.cn>  Sat, 15 Jul 2023 02:12:35 +0800
 
 vim (2:8.1.2269-ok5) yangtze; urgency=medium
 
