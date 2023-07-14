@@ -1,8 +1,8 @@
 vim (2:8.1.2269-ok6) yangtze; urgency=low
 
-  * CVE-2022-0359 Vim 在Ex mode使用大量 ‘tabstop'会导致非法内存访问
+  * shangxingcan [CVE-2022-0359] Vim 在Ex mode使用大量 ‘tabstop'会导致非法内存访问
 
- -- shangxingcan <xc_shang@whu.edu.cn> [CVE-2022-0359] 安全更新:illegal memory access with large 'tabstop' in Ex mode.  Thu, 13 Jul 2023 11:08:43 +0800
+ -- shangxingcan <xc_shang@whu.edu.cn> Thu, 13 Jul 2023 11:08:43 +0800
 
 vim (2:8.1.2269-ok6) yangtze; urgency=low
 
