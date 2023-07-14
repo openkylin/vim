@@ -59,7 +59,7 @@ tabstop_set(char_u *var, int **array)
 	    ++valcount;
 	    continue;
 	}
-	semsg(_(e_invarg2), cp);
+	semsg(_(e_invarg2), var);
 	return FAIL;
     }
 
@@ -1539,16 +1539,10 @@ ex_retab(exarg_T *eap)
     else
 	new_ts_str = vim_strnsave(new_ts_str, eap->arg - new_ts_str);
 #else
-    ptr = eap->arg;
-    new_ts = getdigits(&ptr);
-    if (new_ts < 0 && *eap->arg == '-')
+    new_ts = getdigits(&(eap->arg));
+    if (new_ts < 0)
     {
-	emsg(_(e_argument_must_be_positive));
-	return;
-    }
-    if (new_ts < 0 || new_ts > 9999)
-    {
-	semsg(_(e_invalid_argument_str), eap->arg);
+	semsg(_(e_positive));
 	return;
     }
     if (new_ts == 0)
@@ -1631,9 +1625,7 @@ ex_retab(exarg_T *eap)
 			ptr = new_line + start_col;
 			for (col = 0; col < len; col++)
 			    ptr[col] = (col < num_tabs) ? '\t' : ' ';
-			if (ml_replace(lnum, new_line, FALSE) == OK)
-			    // "new_line" may have been copied
-			    new_line = curbuf->b_ml.ml_line_ptr;
+			ml_replace(lnum, new_line, FALSE)
 			if (first_line == 0)
 			    first_line = lnum;
 			last_line = lnum;
@@ -1657,7 +1649,7 @@ ex_retab(exarg_T *eap)
 	line_breakcheck();
     }
     if (got_int)
-	emsg(_(e_interrupted));
+	emsg(_(e_interr));
 
 #ifdef FEAT_VARTABS
     // If a single value was given then it can be considered equal to
