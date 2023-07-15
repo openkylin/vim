@@ -2904,7 +2904,8 @@ eval_lambda(
     ret = get_lambda_tv(arg, rettv, evaluate);
     if (ret == NOTDONE)
 	return FAIL;
-    else if (**arg != '(')
+    
+    if (**arg != '(')
     {
 	if (verbose)
 	{
