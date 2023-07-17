@@ -1,3 +1,9 @@
+vim (2:8.1.2269-ok6) zhaozhouqiao66; urgency=medium
+
+  * CVE-2022-3705 文件类型autocmd可能导致访问已释放内存,主要修补方式为在填充缓冲区时，设置quickfix-busy的flag，并在填充完成后取消该flag
+
+ -- zhaozhouqiao66 <zzq_666@whu.edu.cn>  Mon, 17 Jul 2023 13:00:55 +0800
+
 vim (2:8.1.2269-ok5) yangtze; urgency=medium
 
   * CVE-2022-1620 Vim 8.2之前版本存在代码问题漏洞，该漏洞源于regexp.c:2729的vim_regexec_string函数中NULL指针取消引用
