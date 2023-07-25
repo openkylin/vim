@@ -1,11 +1,5 @@
 vim (2:8.1.2269-ok5) yangtze; urgency=medium
 
-  * jiamengjia [CVE-2022-1420] 使用lambda name造成崩溃
-
- -- jiameng <jiameng@whu.edu.cn>  Sat, 15 Jul 2023 13:54:22 +0800
-
-vim (2:8.1.2269-ok5) yangtze; urgency=medium
-
   * CVE-2022-1620 Vim 8.2之前版本存在代码问题漏洞，该漏洞源于regexp.c:2729的vim_regexec_string函数中NULL指针取消引用
 
  -- xiaolandan <mawanjun@syberos.com>  Fri, 09 Jun 2023 10:39:31 +0800
