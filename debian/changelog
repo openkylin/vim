@@ -1,11 +1,5 @@
 vim (2:8.1.2269-ok6) yangtze; urgency=low
 
-  * shangxingcan [CVE-2022-0359] Vim 在Ex mode使用大量 ‘tabstop'会导致非法内存访问
-
- -- shangxingcan <xc_shang@whu.edu.cn>  Thu, 13 Jul 2023 11:08:43 +0800
-
-vim (2:8.1.2269-ok6) yangtze; urgency=low
-
   * CVE-2022-3352 Vim
     9.0.0614之前版本存在资源管理错误漏洞，该漏洞源于释放后重用。SpellFileMissing autocmd may delete buffer.
 
