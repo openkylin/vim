@@ -1,9 +1,3 @@
-vim (2:8.1.2269-ok6) yangtze; urgency=medium
-
-  * HyjFrank [CVE-2022-0629] 缓冲区溢出，在error消息中对多重组合字符造成的漏洞
-
- -- huangyajing <2022202210101@whu.edu.cn>  Fri, 14 Jul 2023 23:20:04 +0800
-
 vim (2:8.1.2269-ok5) yangtze; urgency=medium
 
   * CVE-2022-1620 Vim 8.2之前版本存在代码问题漏洞，该漏洞源于regexp.c:2729的vim_regexec_string函数中NULL指针取消引用
