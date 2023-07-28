@@ -465,8 +465,11 @@ can_unload_buffer(buf_T *buf)
 	    }
     }
     if (!can_unload)
-	semsg(_("E937: Attempt to delete a buffer that is in use: %s"),
-								 buf->b_fname);
+    {
+	char_u *fname = buf->b_fname != NULL ? buf->b_fname : buf->b_ffname;
+
+	semsg(_("E937: Attempt to delete a buffer that is in use: %s"), fname != NULL ? fname : (char_u *)"[No Name]");
+    }
     return can_unload;
 }
 
