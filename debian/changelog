@@ -1,6 +1,6 @@
 vim (2:8.1.2269-ok6) yangtze; urgency=medium
 
-  * CVE-2022-3705 修复vim存在资源管理错误漏洞，该漏洞源于存在内存释放后重用的问题
+  * CVE-2022-3705 修复vim存在资源管理错误漏洞，该漏洞源于存在内存释放后重用的问题 
 
  -- zuozhiwei <zuozhiwei@kylinos.cn>  Tue, 25 Jul 2023 11:10:05 +0800
 
