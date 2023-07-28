@@ -3389,6 +3389,23 @@ func Test_lbuffer_crash()
   augroup END
 endfunc
 
+func Test_filetype_autocmd()
+  " this changes the location list while it is in use to fill a buffer
+  lexpr ''
+  lopen
+  augroup FT_loclist
+    au FileType * call setloclist(0, [], 'f')
+  augroup END
+  silent! lolder
+  lexpr ''
+
+  augroup FT_loclist
+    au! FileType
+  augroup END
+endfunc
+
+
+
 " The following test used to crash vim
 func Test_lexpr_crash()
   augroup QF_Test

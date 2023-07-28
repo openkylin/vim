@@ -2296,3 +2296,13 @@ func Test_autocmd_was_using_freed_memory()
   split
   au! WinEnter
 endfunc
+
+func Test_SpellFileMissing_bwipe()
+	next 0
+	au SpellFileMissing 0 bwipe
+	call assert_fails('set spell spelllang=0', 'E937:')
+
+	au! SpellFileMissing
+	set nospell spelllang=en
+	bwipe
+endfunc
