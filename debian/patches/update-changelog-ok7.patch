@@ -1,0 +1,222 @@
+From: zuozhiwei <zuozhiwei@kylinos.cn>
+Date: Fri, 28 Jul 2023 14:58:14 +0800
+Subject: update changelog ok7
+
+---
+ src/buffer.c                 |  7 +++++--
+ src/eval.c                   |  3 ++-
+ src/ex_docmd.c               |  4 +++-
+ src/ex_getln.c               |  2 +-
+ src/spell.c                  |  4 ++++
+ src/testdir/test_assert.vim  | 17 +++++++++++++++++
+ src/testdir/test_autocmd.vim | 10 ++++++++++
+ src/testdir/test_cmdline.vim | 11 +++++++++++
+ src/testdir/test_lambda.vim  |  5 +++++
+ src/testing.c                |  2 +-
+ src/version.c                |  2 ++
+ 11 files changed, 61 insertions(+), 6 deletions(-)
+
+diff --git a/src/buffer.c b/src/buffer.c
+index a1108bc..2a84676 100644
+--- a/src/buffer.c
++++ b/src/buffer.c
+@@ -465,8 +465,11 @@ can_unload_buffer(buf_T *buf)
+ 	    }
+     }
+     if (!can_unload)
+-	semsg(_("E937: Attempt to delete a buffer that is in use: %s"),
+-								 buf->b_fname);
++    {
++	char_u *fname = buf->b_fname != NULL ? buf->b_fname : buf->b_ffname;
++
++	semsg(_("E937: Attempt to delete a buffer that is in use: %s"), fname != NULL ? fname : (char_u *)"[No Name]");
++    }
+     return can_unload;
+ }
+ 
+diff --git a/src/eval.c b/src/eval.c
+index ace1e01..68312ed 100644
+--- a/src/eval.c
++++ b/src/eval.c
+@@ -2904,7 +2904,8 @@ eval_lambda(
+     ret = get_lambda_tv(arg, rettv, evaluate);
+     if (ret == NOTDONE)
+ 	return FAIL;
+-    else if (**arg != '(')
++    
++    if (**arg != '(')
+     {
+ 	if (verbose)
+ 	{
+diff --git a/src/ex_docmd.c b/src/ex_docmd.c
+index 385cf3b..6b8fecb 100644
+--- a/src/ex_docmd.c
++++ b/src/ex_docmd.c
+@@ -3089,7 +3089,7 @@ append_command(char_u *cmd)
+ 
+     STRCAT(IObuff, ": ");
+     d = IObuff + STRLEN(IObuff);
+-    while (*s != NUL && d - IObuff < IOSIZE - 7)
++    while (*s != NUL && d - IObuff + 5 < IOSIZE)
+     {
+ 	if (enc_utf8 ? (s[0] == 0xc2 && s[1] == 0xa0) : *s == 0xa0)
+ 	{
+@@ -3097,6 +3097,8 @@ append_command(char_u *cmd)
+ 	    STRCPY(d, "<a0>");
+ 	    d += 4;
+ 	}
++	else if (d - IObuff + (*mb_ptr2len)(s) + 1 >= IOSIZE)
++	    break;
+ 	else
+ 	    MB_COPY_CHAR(s, d);
+     }
+diff --git a/src/ex_getln.c b/src/ex_getln.c
+index 59c1c55..7e5ac4a 100644
+--- a/src/ex_getln.c
++++ b/src/ex_getln.c
+@@ -849,7 +849,7 @@ getcmdline_int(
+     ccline.cmdindent = (firstc > 0 ? indent : 0);
+ 
+     /* alloc initial ccline.cmdbuff */
+-    alloc_cmdbuff(exmode_active ? 250 : indent + 1);
++    alloc_cmdbuff(indent + 50);
+     if (ccline.cmdbuff == NULL)
+ 	goto theend;	// out of memory
+     ccline.cmdlen = ccline.cmdpos = 0;
+diff --git a/src/spell.c b/src/spell.c
+index 4620907..c72fe6b 100644
+--- a/src/spell.c
++++ b/src/spell.c
+@@ -1535,6 +1535,8 @@ spell_load_lang(char_u *lang)
+     sl.sl_slang = NULL;
+     sl.sl_nobreak = FALSE;
+ 
++    ++curbuf->b_locked;
++
+     /* We may retry when no spell file is found for the language, an
+      * autocommand may load it then. */
+     for (round = 1; round <= 2; ++round)
+@@ -1588,6 +1590,8 @@ spell_load_lang(char_u *lang)
+ 	STRCPY(fname_enc + STRLEN(fname_enc) - 3, "add.spl");
+ 	do_in_runtimepath(fname_enc, DIP_ALL, spell_load_cb, &sl);
+     }
++
++    --curbuf->b_locked;
+ }
+ 
+ /*
+diff --git a/src/testdir/test_assert.vim b/src/testdir/test_assert.vim
+index 1b1f9e5..52e10bc 100644
+--- a/src/testdir/test_assert.vim
++++ b/src/testdir/test_assert.vim
+@@ -36,6 +36,9 @@ func Test_assert_equal()
+   call assert_equal(0, assert_equal(4, n))
+   let l = [1, 2, 3]
+   call assert_equal(0, assert_equal([1, 2, 3], l))
++  call assert_equal(test_null_list(), test_null_list())
++  call assert_equal(test_null_list(), [])
++  call assert_equal([], test_null_list())
+ 
+   let s = 'foo'
+   call assert_equal(1, assert_equal('bar', s))
+@@ -45,6 +48,20 @@ func Test_assert_equal()
+   call assert_equal('XxxxxxxxxxxxxxxxxxxxxxX', 'XyyyyyyyyyyyyyyyyyyyyyyyyyX')
+   call assert_match("Expected 'X\\\\\\[x occurs 21 times]X' but got 'X\\\\\\[y occurs 25 times]X'", v:errors[0])
+   call remove(v:errors, 0)
++
++
++  " special characters are escaped
++  call assert_equal("\b\e\f\n\t\r\\\x01\x7f", 'x')
++  call assert_match('Expected ''\\b\\e\\f\\n\\t\\r\\\\\\x01\\x7f'' but got ''x''', v:errors[0])
++  call remove(v:errors, 0)
++
++  " many composing characters are handled properly
++  call setline(1, ' ')
++  norm 100gr݀
++  call assert_equal(1, getline(1))
++  call assert_match("Expected 1 but got '.* occurs 100 times]'", v:errors[0])
++  call remove(v:errors, 0)
++  bwipe!
+ endfunc
+ 
+ func Test_assert_equalfile()
+diff --git a/src/testdir/test_autocmd.vim b/src/testdir/test_autocmd.vim
+index 1e53fe4..8155269 100644
+--- a/src/testdir/test_autocmd.vim
++++ b/src/testdir/test_autocmd.vim
+@@ -2296,3 +2296,13 @@ func Test_autocmd_was_using_freed_memory()
+   split
+   au! WinEnter
+ endfunc
++
++func Test_SpellFileMissing_bwipe()
++	next 0
++	au SpellFileMissing 0 bwipe
++	call assert_fails('set spell spelllang=0', 'E937:')
++
++	au! SpellFileMissing
++	set nospell spelllang=en
++	bwipe
++endfunc
+diff --git a/src/testdir/test_cmdline.vim b/src/testdir/test_cmdline.vim
+index 3f73d3d..c977a63 100644
+--- a/src/testdir/test_cmdline.vim
++++ b/src/testdir/test_cmdline.vim
+@@ -842,3 +842,14 @@ func Test_buffers_lastused()
+   bwipeout bufb
+   bwipeout bufc
+ endfunc
++
++" this was going over the end of IObuff
++func Test_report_error_with_composing()
++  let caught = 'no'
++  try
++    exe repeat('0', 987) .. "0\xdd\x80\xdd\x80\xdd\x80\xdd\x80"
++  catch /E492:/
++    let caught = 'yes'
++  endtry
++  call assert_equal('yes', caught)
++endfunc
+\ No newline at end of file
+diff --git a/src/testdir/test_lambda.vim b/src/testdir/test_lambda.vim
+index 7689219..548ed85 100644
+--- a/src/testdir/test_lambda.vim
++++ b/src/testdir/test_lambda.vim
+@@ -63,6 +63,11 @@ function Test_lambda_fails()
+   call assert_equal(3, {a, b -> a + b}(1, 2))
+   call assert_fails('echo {a, a -> a + a}(1, 2)', 'E853:')
+   call assert_fails('echo {a, b -> a + b)}(1, 2)', 'E15:')
++
++  call assert_fails('eval 0->(3)()', "E1275:")
++  call assert_fails('eval 0->([3])()', "E1275:")
++  call assert_fails('eval 0->({"a": 3})()', "E1275:")
++  call assert_fails('eval 0->(xxx)()', "E121:")
+ endfunc
+ 
+ func Test_not_lamda()
+diff --git a/src/testing.c b/src/testing.c
+index 7543dd8..be1a6b6 100644
+--- a/src/testing.c
++++ b/src/testing.c
+@@ -99,7 +99,7 @@ ga_concat_shorten_esc(garray_T *gap, char_u *str)
+     {
+ 	same_len = 1;
+ 	s = p;
+-	c = mb_ptr2char_adv(&s);
++	c = mb_cptr2char_adv(&s);
+ 	clen = s - p;
+ 	while (*s != NUL && c == mb_ptr2char(s))
+ 	{
+diff --git a/src/version.c b/src/version.c
+index bd442f5..5ceb369 100644
+--- a/src/version.c
++++ b/src/version.c
+@@ -741,6 +741,8 @@ static char *(features[]) =
+ 
+ static int included_patches[] =
+ {   /* Add new patch number below this line */
++/**/
++    2271,
+ /**/
+     2270,
+ /**/

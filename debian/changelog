@@ -1,6 +1,16 @@
+vim (2:8.1.2269-ok7) yangtze; urgency=medium
+
+  * CVE-2022-0359 Illegal memory access with large 'tabstop' in Ex mode.
+  * CVE-2022-0629
+  * CVE-2022-1420 使用lambda name造成崩溃
+  * CVE-2022-1616 安全更新:Use after free in append_command
+  * CVE-2022-3352 SpellFileMissing autocmd may delete buffer.
+
+ -- 左边边 <zzw@zzw-pc>  Fri, 28 Jul 2023 14:50:21 +0800
+
 vim (2:8.1.2269-ok6) yangtze; urgency=medium
 
-  * CVE-2022-3705 修复vim存在资源管理错误漏洞，该漏洞源于存在内存释放后重用的问题
+  * CVE-2022-3705 修复vim存在资源管理错误漏洞，该漏洞源于存在内存释放后重用的问题 
 
  -- zuozhiwei <zuozhiwei@kylinos.cn>  Tue, 25 Jul 2023 11:10:05 +0800
 
