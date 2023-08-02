@@ -26,9 +26,6 @@ tabstop_set(char_u *var, int **array)
     int valcount = 1;
     int t;
     char_u *cp;
-    int valcount = 1;
-    int t;
-    char_u *cp;
 
     if (var[0] == NUL || (var[0] == '0' && var[1] == NUL))
     {
@@ -1625,7 +1622,7 @@ ex_retab(exarg_T *eap)
 			ptr = new_line + start_col;
 			for (col = 0; col < len; col++)
 			    ptr[col] = (col < num_tabs) ? '\t' : ' ';
-			ml_replace(lnum, new_line, FALSE)
+			ml_replace(lnum, new_line, FALSE);
 			if (first_line == 0)
 			    first_line = lnum;
 			last_line = lnum;
