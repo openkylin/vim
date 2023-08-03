@@ -4366,6 +4366,10 @@ store_word(
     int		res = OK;
     char_u	*p;
 
+    // Avoid adding illegal bytes to the word tree.
+    if (enc_utf8 && !utf_valid_string(word, NULL))
+	return FAIL;
+
     (void)spell_casefold(word, len, foldword, MAXWLEN);
     for (p = pfxlist; res == OK; ++p)
     {
@@ -6167,6 +6171,12 @@ spell_add_word(
     long	fpos, fpos_next = 0;
     int		i;
     char_u	*spf;
+
+    if (enc_utf8 && !utf_valid_string(word, NULL))
+    {
+	emsg(_("E1280: Illegal character in word"));
+	return;
+    }
 
     if (idx == 0)	    /* use internal wordlist */
     {
