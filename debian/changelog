@@ -1,3 +1,9 @@
+vim (2:8.1.2269-ok8) yangtze; urgency=medium
+
+  * close: #I86JQQ 添加openKylin关键字支持
+
+ -- handsome_feng <jianfengli@ubuntukylin.com>  Mon, 09 Oct 2023 16:52:26 +0800
+
 vim (2:8.1.2269-ok7) yangtze; urgency=medium
 
   * CVE-2022-0359 Illegal memory access with large 'tabstop' in Ex mode.
