@@ -13,3 +13,4 @@ format-patches.patch
 11.patch
 update-changelog-to-2-8.1.2269-ok6.patch
 update-changelog-ok7.patch
+Add-support-for-openKylin-series.patch
