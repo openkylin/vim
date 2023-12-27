@@ -14,3 +14,4 @@ format-patches.patch
 update-changelog-to-2-8.1.2269-ok6.patch
 update-changelog-ok7.patch
 Add-support-for-openKylin-series.patch
+33-CVE-2023-0288-Heap-based-Buffer-Overflow-in-GitHub-rep.patch
