@@ -17,3 +17,4 @@ Add-support-for-openKylin-series.patch
 33-CVE-2023-0288-Heap-based-Buffer-Overflow-in-GitHub-rep.patch
 35-CVE-2022-3591.patch
 37-CVE-2022-4293-Vim-9.0.0804.patch
+39-CVE-2023-0054-vim.patch
