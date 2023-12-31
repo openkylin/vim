@@ -742,3 +742,14 @@ func Test_recursive_expr_substitute()
   call writefile(lines, 'XexprSubst', 'D')
   call RunVim([], [], '--clean -S XexprSubst')
 endfunc
+
+" Check handling expanding "~" resulting in extremely long text.
+func Test_substitute_tilde_too_long()
+  enew!
+  s/.*/ixxx
+  s//~~~~~~~~~AAAAAAA@(
+  " Either fails with "out of memory" or "text too long".
+  " This can take a long time.
+  call assert_fails('sil! norm &&&&&&&&&', ['E1240:\|E342:'])
+  bwipe!
+endfunc
