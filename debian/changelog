@@ -1,3 +1,14 @@
+vim (2:8.1.2269-ok9) yangtze; urgency=medium
+
+  * CVE-2023-0288 a heap-based buffer overflow
+  * CVE-2022-3591 修复释放后重用问题
+  * CVE-2022-4292 use-after-free in did_set_spelllang() in src/spell.c
+  * CVE-2022-4293 浮点运算符与错误运算符的比较
+  * CVE-2023-0054 越界写入问题
+  * CVE-2023-2610 存在整数溢出或环绕
+
+ -- zoey <zoey@kylinos.cn>  Tue, 02 Jan 2024 09:38:44 +0800
+
 vim (2:8.1.2269-ok8) yangtze; urgency=medium
 
   * close: #I86JQQ 添加openKylin关键字支持
