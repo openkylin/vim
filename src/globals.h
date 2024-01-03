@@ -1658,6 +1658,8 @@ EXTERN char e_menuothermode[]	INIT(= N_("E328: Menu only exists in another mode"
 #endif
 EXTERN char e_invalwindow[]	INIT(= N_("E957: Invalid window number"));
 EXTERN char e_listarg[]		INIT(= N_("E686: Argument of %s must be a List"));
+EXTERN char e_resulting_text_too_long[]    INIT(= N_("E1240: Resulting text too long"));
+
 
 #ifdef FEAT_GUI_MAC
 EXTERN short disallow_gui	INIT(= FALSE);

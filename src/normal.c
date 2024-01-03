@@ -3826,7 +3826,7 @@ nv_scroll(cmdarg_T *cap)
 		{
 		    (void)hasFolding(curwin->w_cursor.lnum,
 						&curwin->w_cursor.lnum, NULL);
-		    if(curwin->w_cursor.lnum > curwin->w_toplin)
+		    if(curwin->w_cursor.lnum > curwin->w_topline)
 			--curwin->w_cursor.lnum;
 		}
 	    }
