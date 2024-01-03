@@ -1,3 +1,9 @@
+vim (2:8.1.2269-ok10) yangtze; urgency=medium
+
+  * Fixed compilation errors
+
+ -- zoey <zoey@kylinos.cn>  Wed, 03 Jan 2024 10:10:19 +0800
+
 vim (2:8.1.2269-ok9) yangtze; urgency=medium
 
   * CVE-2023-0288 a heap-based buffer overflow

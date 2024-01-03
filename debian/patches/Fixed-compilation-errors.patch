@@ -1,0 +1,49 @@
+From: zuozhiwei <zuozhiwei@kylinos.cn>
+Date: Wed, 3 Jan 2024 10:11:12 +0800
+Subject: Fixed compilation errors
+
+---
+ src/globals.h | 2 ++
+ src/normal.c  | 2 +-
+ src/option.c  | 2 +-
+ 3 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/src/globals.h b/src/globals.h
+index 2244503..d78805f 100644
+--- a/src/globals.h
++++ b/src/globals.h
+@@ -1658,6 +1658,8 @@ EXTERN char e_menuothermode[]	INIT(= N_("E328: Menu only exists in another mode"
+ #endif
+ EXTERN char e_invalwindow[]	INIT(= N_("E957: Invalid window number"));
+ EXTERN char e_listarg[]		INIT(= N_("E686: Argument of %s must be a List"));
++EXTERN char e_resulting_text_too_long[]    INIT(= N_("E1240: Resulting text too long"));
++
+ 
+ #ifdef FEAT_GUI_MAC
+ EXTERN short disallow_gui	INIT(= FALSE);
+diff --git a/src/normal.c b/src/normal.c
+index aa1fca5..8386f80 100644
+--- a/src/normal.c
++++ b/src/normal.c
+@@ -3826,7 +3826,7 @@ nv_scroll(cmdarg_T *cap)
+ 		{
+ 		    (void)hasFolding(curwin->w_cursor.lnum,
+ 						&curwin->w_cursor.lnum, NULL);
+-		    if(curwin->w_cursor.lnum > curwin->w_toplin)
++		    if(curwin->w_cursor.lnum > curwin->w_topline)
+ 			--curwin->w_cursor.lnum;
+ 		}
+ 	    }
+diff --git a/src/option.c b/src/option.c
+index a51b8e1..1d3965f 100644
+--- a/src/option.c
++++ b/src/option.c
+@@ -5920,7 +5920,7 @@ buf_copy_options(buf_T *buf, int flags)
+ 	    if (p_vsts && p_vsts != empty_option)
+ 		(void)tabstop_set(p_vsts, &buf->b_p_vsts_array);
+ 	    else
+-		buf->b_p_vsts_array = Null;
++		buf->b_p_vsts_array = NULL;
+ 	    buf->b_p_vsts_nopaste = p_vsts_nopaste
+ 				 ? vim_strsave(p_vsts_nopaste) : NULL;
+ #endif

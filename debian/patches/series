@@ -19,3 +19,4 @@ Add-support-for-openKylin-series.patch
 37-CVE-2022-4293-Vim-9.0.0804.patch
 39-CVE-2023-0054-vim.patch
 40-CVE-2023-2610.patch
+Fixed-compilation-errors.patch
