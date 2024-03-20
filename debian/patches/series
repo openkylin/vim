@@ -1,0 +1,9 @@
+debian/Support-sourcing-a-vimrc.tiny-when-Vim-is-invoked-as-vi.patch
+debian/Detect-the-rst-filetype-using-the-contents-of-the-file.patch
+debian/Add-recognition-of-more-LaTeX-commands-for-tex-filetype-d.patch
+debian/Document-Debian-s-decision-to-disable-modelines-by-defaul.patch
+ubuntu-grub-syntax.patch
+ubuntu-mouse-off.patch
+increase_timeout.diff
+0001-fix-flaky-terminal-mode-test.vim
+0002-disable-failing-tests-on-ppc64.patch
