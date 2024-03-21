@@ -1,9 +1,15 @@
-Description: Don't enable mouse mode by default, it breaks in chroots
-Author: Adam Conrad <adconrad@ubuntu.com>,
-	Steve Langasek <steve.langasek@ubuntu.com>
-Bug-Ubuntu: https://launchpad.net/bugs/1661691
-Last-Update: 2020-02-24
+From: Adam Conrad <adconrad@ubuntu.com>
+Date: Thu, 21 Mar 2024 10:00:31 +0800
+Subject: Don't enable mouse mode by default, it breaks in chroots
 
+---
+ runtime/defaults.vim          | 12 ------------
+ src/testdir/test_balloon.vim  |  1 +
+ src/testdir/test_popupwin.vim |  6 ++++++
+ 3 files changed, 7 insertions(+), 12 deletions(-)
+
+diff --git a/runtime/defaults.vim b/runtime/defaults.vim
+index ff8ce8e..2ed8542 100644
 --- a/runtime/defaults.vim
 +++ b/runtime/defaults.vim
 @@ -75,18 +75,6 @@ sunmap Q
@@ -25,6 +31,8 @@ Last-Update: 2020-02-24
  " Only do this part when Vim was compiled with the +eval feature.
  if 1
  
+diff --git a/src/testdir/test_balloon.vim b/src/testdir/test_balloon.vim
+index 5e84f9e..42395d7 100644
 --- a/src/testdir/test_balloon.vim
 +++ b/src/testdir/test_balloon.vim
 @@ -9,6 +9,7 @@ source screendump.vim
@@ -35,6 +43,8 @@ Last-Update: 2020-02-24
    call setline(1, ["one one one", "two tXo two", "three three three"])
    set balloonevalterm balloonexpr=MyBalloonExpr()..s:trailing balloondelay=100
    let s:trailing = '<'  " check that script context is set
+diff --git a/src/testdir/test_popupwin.vim b/src/testdir/test_popupwin.vim
+index c20ff48..dd781b7 100644
 --- a/src/testdir/test_popupwin.vim
 +++ b/src/testdir/test_popupwin.vim
 @@ -558,6 +558,7 @@ func Test_popup_drag()

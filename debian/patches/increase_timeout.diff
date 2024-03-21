@@ -1,3 +1,13 @@
+From: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Date: Thu, 21 Mar 2024 10:00:31 +0800
+Subject: increase_timeout
+
+---
+ src/testdir/test_regexp_latin.vim | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/testdir/test_regexp_latin.vim b/src/testdir/test_regexp_latin.vim
+index 9acb12b..ea7fa0d 100644
 --- a/src/testdir/test_regexp_latin.vim
 +++ b/src/testdir/test_regexp_latin.vim
 @@ -172,7 +172,7 @@ func Test_pattern_compile_speed()

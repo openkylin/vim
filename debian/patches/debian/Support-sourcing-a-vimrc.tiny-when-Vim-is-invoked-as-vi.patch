@@ -86,10 +86,10 @@ index 4c77e15..fa1205f 100644
  # define SYS_VIMRC_FILE "$VIM/vimrc"
  #endif
 diff --git a/src/structs.h b/src/structs.h
-index 4e081b8..3655543 100644
+index 3b51e0c..1c3034a 100644
 --- a/src/structs.h
 +++ b/src/structs.h
-@@ -4556,6 +4556,9 @@ typedef struct
+@@ -4560,6 +4560,9 @@ typedef struct
  #ifdef FEAT_DIFF
      int		diff_mode;		// start with 'diff' set
  #endif

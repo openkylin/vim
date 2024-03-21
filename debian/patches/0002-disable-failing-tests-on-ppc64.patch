@@ -1,14 +1,21 @@
-Description: Disable some tests on ppc64el, arm64 and amd64
- A few of the build time tests were running into an ENOMEM issue on ppc64el,
- arm64 and sometimes on amd64.
- All the errors seem to be caused by sodium_mlock() trying to lock more memory than available.
- This patch skips the tests on ppc64el and a subset of them in arm64 and amd64 only.
-Author: William 'jawn-smith' Wilson <jawn-smith@ubuntu.com>
-Author: Simon Quigley <tsimonq2@ubuntu.com>
-Author: Danilo Egea Gondolfo <danilo.egea.gondolfo@canonical.com>
+From: William 'jawn-smith' Wilson <jawn-smith@ubuntu.com>
+Date: Thu, 21 Mar 2024 10:00:31 +0800
+Subject: Disable some tests on ppc64el, arm64 and amd64
+
+Last-Update: 2023-08-25
+
+A few of the build time tests were running into an ENOMEM issue on ppc64el,
+arm64 and sometimes on amd64.
+All the errors seem to be caused by sodium_mlock() trying to lock more memory than available.
+This patch skips the tests on ppc64el and a subset of them in arm64 and amd64 only.
 Last-Update: 2023-08-25
 ---
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+ src/testdir/test_crypt.vim    | 39 +++++++++++++++++++++++++++++++++++++++
+ src/testdir/test_quickfix.vim |  3 +++
+ 2 files changed, 42 insertions(+)
+
+diff --git a/src/testdir/test_crypt.vim b/src/testdir/test_crypt.vim
+index 85ed574..a787e92 100644
 --- a/src/testdir/test_crypt.vim
 +++ b/src/testdir/test_crypt.vim
 @@ -68,6 +68,9 @@ func Crypt_uncrypt(method)
@@ -47,7 +54,7 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
    CheckFeature sodium
    CheckRunVimInTerminal
  
-@@ -143,6 +155,9 @@ func Uncrypt_stable_xxd(method, hex, key
+@@ -143,6 +155,9 @@ func Uncrypt_stable_xxd(method, hex, key, uncrypted_text, verbose)
  endfunc
  
  func Test_uncrypt_zip()
@@ -137,6 +144,8 @@ This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
    CheckFeature sodium
  
    defer delete('Xtest2.txt')
+diff --git a/src/testdir/test_quickfix.vim b/src/testdir/test_quickfix.vim
+index c784a2d..fe2da85 100644
 --- a/src/testdir/test_quickfix.vim
 +++ b/src/testdir/test_quickfix.vim
 @@ -4265,6 +4265,9 @@ endfunc
