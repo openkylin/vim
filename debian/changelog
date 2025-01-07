@@ -1,3 +1,9 @@
+vim (2:9.1.0016-ok2) nile; urgency=medium
+
+  * 修复漏洞：CVE-2024-43802 CVE-2024-43374 CVE-2024-47814
+
+ -- zoey <zuozhiwei@kylinos.cn>  Tue, 07 Jan 2025 13:49:07 +0800
+
 vim (2:9.1.0016-ok1) nile; urgency=medium
 
   * Rebuild for openkylin
