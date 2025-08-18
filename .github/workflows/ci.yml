@@ -79,7 +79,7 @@ jobs:
 
     steps:
       - name: Checkout repository from github
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Check Filelist (for packaging)
         run: |
@@ -305,7 +305,7 @@ jobs:
 
     steps:
       - name: Checkout repository from github
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install packages
         if: matrix.features == 'huge'
@@ -466,7 +466,7 @@ jobs:
           release: false
 
       - name: Checkout repository from github
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Create a list of download URLs
         shell: cmd
